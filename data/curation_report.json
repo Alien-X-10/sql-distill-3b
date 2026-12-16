@@ -1,0 +1,44 @@
+{
+  "total_lines_read": 5000,
+  "invalid_record_schema": 0,
+  "raw_train_count": 5000,
+  "filtered_train_count": 4379,
+  "overall_pass_rate": 0.8758,
+  "overall_drop_rate": 0.1242,
+  "failure_counts": {
+    "duplicate_question": 415,
+    "empty_result_0_rows": 174,
+    "opcode_watchdog_timeout": 9,
+    "sqlite_syntax_or_exec_error": 23
+  },
+  "failure_drop_rates": {
+    "duplicate_question": 0.083,
+    "empty_result_0_rows": 0.0348,
+    "opcode_watchdog_timeout": 0.0018,
+    "sqlite_syntax_or_exec_error": 0.0046
+  },
+  "filtered_stratum_counts": {
+    "cte_date_window": 1229,
+    "multi_join_agg": 1324,
+    "simple_filter": 956,
+    "unanswerable_ambiguous": 294,
+    "unanswerable_missing_col": 576
+  },
+  "filtered_db_counts": {
+    "airline_operations": 187,
+    "cybersec_soc": 304,
+    "ecommerce_retail": 326,
+    "energy_smart_grid": 285,
+    "fintech_ledger": 254,
+    "hospital_clinic": 298,
+    "hr_payroll": 284,
+    "insurance_claims": 289,
+    "logistics_fleet": 301,
+    "media_streaming": 311,
+    "real_estate_crm": 315,
+    "restaurant_pos": 298,
+    "saas_billing": 289,
+    "supply_chain_warehouse": 324,
+    "university_registrar": 314
+  }
+}

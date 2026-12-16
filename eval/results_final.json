@@ -1,0 +1,156 @@
+{
+  "holdout_jsonl": "schemas\\holdout_eval.jsonl",
+  "test_db_dir": "schemas\\test_dbs",
+  "models_dir": "C:\\sql-distill-models",
+  "num_cases": 300,
+  "merged_from": [
+    "C:\\Users\\prita\\OneDrive\\Desktop\\GenAI Projects\\Project Handoff End-to-End Schema-Grounded Text-to-SQL\\eval\\results_base.json",
+    "C:\\Users\\prita\\OneDrive\\Desktop\\GenAI Projects\\Project Handoff End-to-End Schema-Grounded Text-to-SQL\\eval\\results_ft_filtered_q4.json",
+    "C:\\Users\\prita\\OneDrive\\Desktop\\GenAI Projects\\Project Handoff End-to-End Schema-Grounded Text-to-SQL\\eval\\results_ft_filtered_q8.json",
+    "C:\\Users\\prita\\OneDrive\\Desktop\\GenAI Projects\\Project Handoff End-to-End Schema-Grounded Text-to-SQL\\eval\\results_ft_raw.json"
+  ],
+  "variants": [
+    {
+      "key": "frontier_teacher",
+      "display_name": "Frontier Teacher API Baseline",
+      "status": "skipped_by_flag",
+      "est_cost_per_1k_req": "~$0.18",
+      "metrics": null
+    },
+    {
+      "key": "base_3b_q4_k_m",
+      "display_name": "Base 3B (Q4_K_M, Zero-Shot)",
+      "status": "completed",
+      "model_path": "C:\\sql-distill-models\\qwen2.5-coder-3b-instruct-q4_k_m.gguf",
+      "use_grammar": false,
+      "use_guardrail": false,
+      "metrics": {
+        "total_cases": 300,
+        "answerable_cases": 240,
+        "unanswerable_cases": 60,
+        "valid_json_sql_syntax_pct": 0.0,
+        "execution_accuracy_pct": 0.0,
+        "refusal_f1": 0.0,
+        "refusal_precision": 0.0,
+        "refusal_recall": 0.0,
+        "p50_latency_ms": 24729.9,
+        "est_cost_per_1k_req": "$0.00",
+        "stratum_accuracy_pct": {
+          "cte_date_window": 0.0,
+          "multi_join_agg": 0.0,
+          "simple_filter": 0.0,
+          "unanswerable_ambiguous": 0.0,
+          "unanswerable_missing_col": 0.0
+        }
+      }
+    },
+    {
+      "key": "ft_3b_raw_q4_k_m",
+      "display_name": "FT-3B (Q4_K_M) \u2014 Raw Synthetic (5k)",
+      "status": "completed",
+      "model_path": "C:\\sql-distill-models\\ft-3b-raw-Q4_K_M.gguf",
+      "use_grammar": false,
+      "use_guardrail": false,
+      "metrics": {
+        "total_cases": 300,
+        "answerable_cases": 240,
+        "unanswerable_cases": 60,
+        "valid_json_sql_syntax_pct": 86.67,
+        "execution_accuracy_pct": 4.17,
+        "refusal_f1": 0.9752,
+        "refusal_precision": 0.9672,
+        "refusal_recall": 0.9833,
+        "p50_latency_ms": 16010.7,
+        "est_cost_per_1k_req": "$0.00",
+        "stratum_accuracy_pct": {
+          "cte_date_window": 8.89,
+          "multi_join_agg": 0.0,
+          "simple_filter": 3.33,
+          "unanswerable_ambiguous": 96.0,
+          "unanswerable_missing_col": 100.0
+        }
+      }
+    },
+    {
+      "key": "ft_3b_filtered_q4_k_m",
+      "display_name": "FT-3B (Q4_K_M) \u2014 Filtered Synthetic (4.4k)",
+      "status": "completed",
+      "model_path": "C:\\sql-distill-models\\ft-3b-filtered-Q4_K_M.gguf",
+      "use_grammar": false,
+      "use_guardrail": false,
+      "metrics": {
+        "total_cases": 300,
+        "answerable_cases": 240,
+        "unanswerable_cases": 60,
+        "valid_json_sql_syntax_pct": 86.33,
+        "execution_accuracy_pct": 5.0,
+        "refusal_f1": 0.9833,
+        "refusal_precision": 0.9833,
+        "refusal_recall": 0.9833,
+        "p50_latency_ms": 18088.8,
+        "est_cost_per_1k_req": "$0.00",
+        "stratum_accuracy_pct": {
+          "cte_date_window": 12.22,
+          "multi_join_agg": 0.0,
+          "simple_filter": 1.67,
+          "unanswerable_ambiguous": 96.0,
+          "unanswerable_missing_col": 100.0
+        }
+      }
+    },
+    {
+      "key": "ft_3b_filtered_q8_0",
+      "display_name": "FT-3B (Q8_0) \u2014 Filtered Synthetic (4.4k)",
+      "status": "completed",
+      "model_path": "C:\\sql-distill-models\\ft-3b-filtered-Q8_0.gguf",
+      "use_grammar": false,
+      "use_guardrail": false,
+      "metrics": {
+        "total_cases": 300,
+        "answerable_cases": 240,
+        "unanswerable_cases": 60,
+        "valid_json_sql_syntax_pct": 87.33,
+        "execution_accuracy_pct": 5.0,
+        "refusal_f1": 0.9752,
+        "refusal_precision": 0.9672,
+        "refusal_recall": 0.9833,
+        "p50_latency_ms": 27085.6,
+        "est_cost_per_1k_req": "$0.00",
+        "stratum_accuracy_pct": {
+          "cte_date_window": 10.0,
+          "multi_join_agg": 0.0,
+          "simple_filter": 5.0,
+          "unanswerable_ambiguous": 96.0,
+          "unanswerable_missing_col": 100.0
+        }
+      }
+    },
+    {
+      "key": "ft_3b_filtered_q4_k_m_guarded",
+      "display_name": "FT-3B (Q4_K_M) + GBNF Grammar + Read-Only EXPLAIN Guardrail",
+      "status": "completed",
+      "model_path": "C:\\sql-distill-models\\ft-3b-filtered-Q4_K_M.gguf",
+      "use_grammar": true,
+      "use_guardrail": true,
+      "metrics": {
+        "total_cases": 300,
+        "answerable_cases": 240,
+        "unanswerable_cases": 60,
+        "valid_json_sql_syntax_pct": 99.67,
+        "execution_accuracy_pct": 5.0,
+        "refusal_f1": 0.7375,
+        "refusal_precision": 0.59,
+        "refusal_recall": 0.9833,
+        "p50_latency_ms": 15679.2,
+        "est_cost_per_1k_req": "$0.00",
+        "stratum_accuracy_pct": {
+          "cte_date_window": 12.22,
+          "multi_join_agg": 0.0,
+          "simple_filter": 1.67,
+          "unanswerable_ambiguous": 96.0,
+          "unanswerable_missing_col": 100.0
+        }
+      }
+    }
+  ]
+}

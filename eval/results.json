@@ -1,0 +1,89 @@
+{
+  "holdout_jsonl": "schemas\\holdout_eval.jsonl",
+  "test_db_dir": "schemas\\test_dbs",
+  "models_dir": "C:\\sql-distill-models",
+  "num_cases": 300,
+  "variants": [
+    {
+      "key": "frontier_teacher",
+      "display_name": "Frontier Teacher API Baseline",
+      "status": "skipped_by_flag",
+      "est_cost_per_1k_req": "~$0.18",
+      "metrics": null
+    },
+    {
+      "key": "base_3b_q4_k_m",
+      "display_name": "Base 3B (Q4_K_M, Zero-Shot)",
+      "status": "skipped_missing_model",
+      "expected_files": [
+        "base-3b-Q4_K_M.gguf",
+        "qwen2.5-coder-3b-instruct-q4_k_m.gguf",
+        "Qwen2.5-Coder-3B-Instruct-Q4_K_M.gguf"
+      ],
+      "est_cost_per_1k_req": "$0.00",
+      "metrics": null
+    },
+    {
+      "key": "ft_3b_raw_q4_k_m",
+      "display_name": "FT-3B (Q4_K_M) \u2014 Raw Synthetic (5k)",
+      "status": "skipped_missing_model",
+      "expected_files": [
+        "ft-3b-raw-Q4_K_M.gguf",
+        "sql-distill-3b-raw-Q4_K_M.gguf"
+      ],
+      "est_cost_per_1k_req": "$0.00",
+      "metrics": null
+    },
+    {
+      "key": "ft_3b_filtered_q4_k_m",
+      "display_name": "FT-3B (Q4_K_M) \u2014 Filtered Synthetic (4.4k)",
+      "status": "skipped_missing_model",
+      "expected_files": [
+        "ft-3b-filtered-Q4_K_M.gguf",
+        "sql-distill-3b-filtered-Q4_K_M.gguf",
+        "sql-distill-3b-Q4_K_M.gguf"
+      ],
+      "est_cost_per_1k_req": "$0.00",
+      "metrics": null
+    },
+    {
+      "key": "ft_3b_filtered_q8_0",
+      "display_name": "FT-3B (Q8_0) \u2014 Filtered Synthetic (4.4k)",
+      "status": "completed",
+      "model_path": "C:\\sql-distill-models\\ft-3b-filtered-Q8_0.gguf",
+      "use_grammar": false,
+      "use_guardrail": false,
+      "metrics": {
+        "total_cases": 300,
+        "answerable_cases": 240,
+        "unanswerable_cases": 60,
+        "valid_json_sql_syntax_pct": 87.33,
+        "execution_accuracy_pct": 5.0,
+        "refusal_f1": 0.9752,
+        "refusal_precision": 0.9672,
+        "refusal_recall": 0.9833,
+        "p50_latency_ms": 27085.6,
+        "est_cost_per_1k_req": "$0.00",
+        "stratum_accuracy_pct": {
+          "cte_date_window": 10.0,
+          "multi_join_agg": 0.0,
+          "simple_filter": 5.0,
+          "unanswerable_ambiguous": 96.0,
+          "unanswerable_missing_col": 100.0
+        }
+      }
+    },
+    {
+      "key": "ft_3b_filtered_q4_k_m_guarded",
+      "display_name": "FT-3B (Q4_K_M) + GBNF Grammar + Read-Only EXPLAIN Guardrail",
+      "status": "skipped_missing_model",
+      "expected_files": [
+        "ft-3b-filtered-Q4_K_M.gguf",
+        "sql-distill-3b-filtered-Q4_K_M.gguf",
+        "sql-distill-3b-Q4_K_M.gguf"
+      ],
+      "est_cost_per_1k_req": "$0.00",
+      "metrics": null
+    }
+  ]
+}

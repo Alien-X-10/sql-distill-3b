@@ -1,0 +1,11 @@
+root ::= "{" ws "\"answerable\"" ws ":" ws boolean ws "," ws "\"reasoning\"" ws ":" ws string ws "," ws "\"sql\"" ws ":" ws string-or-null ws "}"
+
+boolean ::= "true" | "false"
+
+string-or-null ::= string | "null"
+
+string ::= "\"" char* "\""
+
+char ::= [^"\\\x7F\x00-\x1F] | "\\" (["\\/bfnrt] | "u" [0-9a-fA-F]{4})
+
+ws ::= [ \t\n\r]{0,8}
